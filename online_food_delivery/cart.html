@@ -1,0 +1,229 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cart </title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f8f8f8;
+    }
+    .header {
+      background: purple;
+      padding: 15px;
+      text-align: center;
+      color: white;
+      font-size: 24px;
+      font-weight: bold;
+      position: relative;
+    }
+    .order-button {
+      position: absolute;
+      top: 50%;
+      right: 20px;
+      transform: translateY(-50%);
+      background: orange;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      cursor: pointer;
+      font-size: 16px;
+      border-radius: 5px;
+    }
+    .cart-container {
+      max-width: 700px;
+      margin: 20px auto;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+    .cart-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 15px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #ddd;
+    }
+    .cart-item img {
+      width: 80px;
+      border-radius: 5px;
+    }
+    .cart-item-info {
+      flex-grow: 1;
+      margin-left: 15px;
+    }
+    .cart-item h3 {
+      margin: 0;
+    }
+    .add-button, .remove-button, .qty-button {
+      background: purple;
+      color: white;
+      border: none;
+      padding: 8px 12px;
+      cursor: pointer;
+      font-size: 14px;
+      border-radius: 5px;
+      margin: 3px;
+    }
+    .remove-button {
+      background: red;
+    }
+    .qty-button {
+      background: #555;
+    }
+    .total-amount {
+      font-size: 18px;
+      font-weight: bold;
+      text-align: right;
+      margin-top: 10px;
+    }
+    #plate {
+      background-color: #f9f9f9;
+      padding: 15px;
+      border-radius: 8px;
+      border: 1px solid #ddd;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    Your Cart
+    <button class="order-button" onclick="proceedToCheckout()">Proceed to Order</button>
+  </div>
+
+  <div class="cart-container" id="cart-container">
+    <h2>Available Items</h2>
+
+    <!-- Food Items List -->
+    <div class="cart-item">
+      <img src="burger.jpg" alt="Burger">
+      <div class="cart-item-info">
+        <h3>Burger</h3>
+        <p>₹150</p>
+      </div>
+      <button class="add-button" onclick="addToCart('Burger', 150, 'burger.jpg')">Add to Plate</button>
+    </div>
+
+    <div class="cart-item">
+      <img src="pizza.jpg" alt="Pizza">
+      <div class="cart-item-info">
+        <h3>Pizza</h3>
+        <p>₹250</p>
+      </div>
+      <button class="add-button" onclick="addToCart('Pizza', 250, 'pizza.jpg')">Add to Plate</button>
+    </div>
+
+    <div class="cart-item">
+      <img src="paneertikka.jpg" alt="Paneer Tikka">
+      <div class="cart-item-info">
+        <h3>Paneer Tikka</h3>
+        <p>₹250</p>
+      </div>
+      <button class="add-button" onclick="addToCart('Paneer Tikka', 250, 'paneertikka.jpg')">Add to Plate</button>
+    </div>
+
+    <div class="cart-item">
+      <img src="noodles.jpg" alt="Noodles">
+      <div class="cart-item-info">
+        <h3>Noodles</h3>
+        <p>₹180</p>
+      </div>
+      <button class="add-button" onclick="addToCart('Noodles', 180, 'noodles.jpg')">Add to Plate</button>
+    </div>
+
+    <div class="cart-item">
+      <img src="pasta.jpg" alt="Pasta">
+      <div class="cart-item-info">
+        <h3>Pasta</h3>
+        <p>₹200</p>
+      </div>
+      <button class="add-button" onclick="addToCart('Pasta', 200, 'pasta.jpg')">Add to Plate</button>
+    </div>
+
+    <h2>Your Plate</h2>
+    <div id="plate"></div>
+    <p class="total-amount" id="total-amount">Total: ₹0</p>
+  </div>
+
+  <script>
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    function addToCart(name, price, img) {
+      const existingItem = cart.find(item => item.name === name);
+      if (existingItem) {
+        existingItem.quantity += 1;
+      } else {
+        cart.push({ name, price, img, quantity: 1 });
+      }
+      localStorage.setItem("cart", JSON.stringify(cart));
+      updateCart();
+    }
+
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      localStorage.setItem("cart", JSON.stringify(cart));
+      updateCart();
+    }
+
+    function updateQuantity(index, change) {
+      cart[index].quantity += change;
+      if (cart[index].quantity <= 0) {
+        removeFromCart(index);
+        return;
+      }
+      localStorage.setItem("cart", JSON.stringify(cart));
+      updateCart();
+    }
+
+    function updateCart() {
+      let plateHTML = "";
+      let total = 0;
+      let itemCount = 0;
+
+      if (cart.length === 0) {
+        plateHTML = "<p>Your plate is empty 🍽️</p>";
+      } else {
+        cart.forEach((item, index) => {
+          const itemTotal = item.price * item.quantity;
+          total += itemTotal;
+          itemCount += item.quantity;
+          plateHTML += `
+            <div class="cart-item">
+              <img src="${item.img}" alt="${item.name}">
+              <div class="cart-item-info">
+                <h3>${item.name}</h3>
+                <p>₹${item.price} × ${item.quantity} = ₹${itemTotal}</p>
+              </div>
+              <div>
+                <button class="qty-button" onclick="updateQuantity(${index}, -1)">−</button>
+                <button class="qty-button" onclick="updateQuantity(${index}, 1)">+</button>
+                <button class="remove-button" onclick="removeFromCart(${index})">Remove</button>
+              </div>
+            </div>`;
+        });
+      }
+
+      document.getElementById("plate").innerHTML = plateHTML;
+      document.getElementById("total-amount").innerText = `Total (${itemCount} items): ₹${total}`;
+    }
+
+    function proceedToCheckout() {
+      if (cart.length === 0) {
+        alert("Your plate is empty!");
+        return;
+      }
+      // Keep cart stored for checkout.html
+      localStorage.setItem("cart", JSON.stringify(cart));
+      window.location.href = "checkout.html";
+    }
+
+    window.onload = updateCart;
+  </script>
+</body>
+</html>
+

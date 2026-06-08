@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Restaurants</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f8f8f8;
+    }
+    .header {
+      background: purple;
+      padding: 15px;
+      text-align: center;
+      color: white;
+      font-size: 24px;
+      font-weight: bold;
+    }
+    .restaurant-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: 20px;
+    }
+    .restaurant {
+      background: white;
+      border-radius: 10px;
+      width: 300px;
+      margin: 15px;
+      padding: 15px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease;
+    }
+    .restaurant:hover {
+      transform: scale(1.05);
+    }
+    .restaurant img {
+      width: 100%;
+      border-radius: 10px;
+      height: 180px;
+      object-fit: cover;
+    }
+    .restaurant h3 {
+      margin: 10px 0 5px;
+    }
+    .restaurant p {
+      color: #555;
+      margin: 5px 0 10px;
+    }
+    .cart-button {
+      background: purple;
+      color: white;
+      padding: 10px;
+      border: none;
+      width: 100%;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    .cart-button:hover {
+      background: darkorange;
+    }
+
+    @media (max-width: 600px) {
+      .restaurant {
+        width: 90%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="header">Restaurants</div>
+  <div class="restaurant-list" id="restaurantList"></div>
+
+  <script>
+    const restaurants = [
+      {name: "Delicious Bites", type: "Fast Food", rating: "4.5 ⭐", time: "30 mins", img: "deliciousbites.jpg"},
+      {name: "Tasty Treats", type: "Indian", rating: "4.2 ⭐", time: "25 mins", img: "TASTYTREATS.jpg"},
+      {name: "Spicy Corner", type: "Chinese", rating: "4.7 ⭐", time: "20 mins", img: "SPICYCORNER.jpg"},
+      {name: "Royal Feast", type: "Mughlai", rating: "4.6 ⭐", time: "35 mins", img: "ROYALFEAST.jpg"},
+      {name: "Healthy Hub", type: "Salads", rating: "4.3 ⭐", time: "15 mins", img: "HEALTHYHUB.jpg"},
+      {name: "Pasta Paradise", type: "Italian", rating: "4.5 ⭐", time: "40 mins", img: "PASTAPARADISE.jpg"},
+      {name: "Sweet Delights", type: "Desserts", rating: "4.8 ⭐", time: "10 mins", img: "SWEETDELIGHT.jpg"},
+      {name: "BBQ Nation", type: "Barbecue", rating: "4.4 ⭐", time: "45 mins", img: "BBQNATION.jpg"},
+      {name: "Sushi World", type: "Japanese", rating: "4.9 ⭐", time: "30 mins", img: "SUSHIWORLD.jpg"},
+      {name: "Vegan Bites", type: "Vegan", rating: "4.2 ⭐", time: "20 mins", img: "vegan.jpg"},
+      {name: "Grill House", type: "Steakhouse", rating: "4.6 ⭐", time: "50 mins", img: "GRILLHOUSE.jpg"},
+      {name: "Curry Express", type: "Indian", rating: "4.3 ⭐", time: "25 mins", img: "CURRYEXPRESS.jpg"},
+      {name: "Deli Fresh", type: "Sandwiches", rating: "4.7 ⭐", time: "15 mins", img: "DELIFRESH.jpg"},
+      {name: "Pizzeria Bliss", type: "Pizza", rating: "4.5 ⭐", time: "35 mins", img: "PIZZERIABLISS.jpg"},
+      {name: "Wrap & Roll", type: "Wraps", rating: "4.4 ⭐", time: "20 mins", img: "WRAPSANDROLLS.jpg"},
+      {name: "Taco Fiesta", type: "Mexican", rating: "4.6 ⭐", time: "25 mins", img: "tacofiesta.jpg"},
+      {name: "Ramen Corner", type: "Japanese", rating: "4.8 ⭐", time: "30 mins", img: "remancorner.jpg"},
+      {name: "Biryani Bliss", type: "Indian", rating: "4.9 ⭐", time: "40 mins", img: "biryanibliss.jpg"},
+      {name: "Waffle Heaven", type: "Breakfast", rating: "4.5 ⭐", time: "15 mins", img: "waffleheaven.jpg"},
+      {name: "Burger Empire", type: "Burgers", rating: "4.3 ⭐", time: "20 mins", img: "burgerempire.jpg"}
+    ];
+
+    const container = document.getElementById('restaurantList');
+
+    container.innerHTML = restaurants.map(res => `
+      <div class="restaurant">
+        <img src="${res.img}" alt="${res.name}">
+        <h3>${res.name}</h3>
+        <p>${res.type} | ${res.rating} | ${res.time}</p>
+        <button class="cart-button" onclick="location.href='cart.html'">View Cart</button>
+      </div>
+    `).join('');
+  </script>
+</body>
+</html>

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Checkout</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f8f8f8;
+    }
+    .header {
+      background: purple;
+      padding: 15px;
+      text-align: center;
+      color: white;
+      font-size: 24px;
+      font-weight: bold;
+    }
+    .checkout-container {
+      max-width: 700px;
+      margin: 20px auto;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+    .checkout-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #ddd;
+      padding: 15px 0;
+    }
+    .checkout-item img {
+      width: 80px;
+      height: 80px;
+      border-radius: 10px;
+      object-fit: cover;
+    }
+    .item-details {
+      flex: 1;
+      margin-left: 20px;
+    }
+    .item-details h3 {
+      margin: 0;
+      font-size: 18px;
+    }
+    .item-details p {
+      margin: 5px 0;
+    }
+    .quantity-controls {
+      display: flex;
+      align-items: center;
+      margin-top: 5px;
+    }
+    .quantity-controls button {
+      background: orange;
+      color: white;
+      border: none;
+      padding: 5px 10px;
+      margin: 0 5px;
+      cursor: pointer;
+      font-size: 16px;
+      border-radius: 5px;
+    }
+    .remove-button {
+      background: red;
+      color: white;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .total-amount {
+      font-size: 20px;
+      font-weight: bold;
+      text-align: right;
+      margin-top: 20px;
+    }
+    .proceed-button {
+      display: block;
+      width: 100%;
+      padding: 15px;
+      background: green;
+      color: white;
+      font-size: 18px;
+      text-align: center;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 20px;
+      border: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">Checkout</div>
+  <div class="checkout-container">
+    <div id="checkout-list"></div>
+    <div class="total-amount" id="total-amount">Total: ₹0</div>
+    <button class="proceed-button" onclick="proceedToPayment()">Proceed to Payment</button>
+  </div>
+
+  <script>
+    let cartItems = JSON.parse(localStorage.getItem("cart")) || [];
+
+    function displayCart() {
+      let checkoutHTML = "";
+      let total = 0;
+
+      if (cartItems.length === 0) {
+        checkoutHTML = "<p>Your cart is empty 🛒</p>";
+      } else {
+        cartItems.forEach((item, index) => {
+          const itemTotal = item.price * item.quantity;
+          total += itemTotal;
+          checkoutHTML += `
+            <div class="checkout-item">
+              <img src="${item.img}" alt="${item.name}">
+              <div class="item-details">
+                <h3>${item.name}</h3>
+                <p>₹${item.price} × ${item.quantity} = ₹${itemTotal.toFixed(2)}</p>
+                <div class="quantity-controls">
+                  <button onclick="updateQuantity(${index}, -1)">−</button>
+                  <span>${item.quantity}</span>
+                  <button onclick="updateQuantity(${index}, 1)">+</button>
+                </div>
+              </div>
+              <button class="remove-button" onclick="removeItem(${index})">Remove</button>
+            </div>`;
+        });
+      }
+
+      document.getElementById("checkout-list").innerHTML = checkoutHTML;
+      document.getElementById("total-amount").innerText = `Total: ₹${total.toFixed(2)}`;
+    }
+
+    function updateQuantity(index, change) {
+      cartItems[index].quantity += change;
+      if (cartItems[index].quantity <= 0) {
+        cartItems.splice(index, 1);
+      }
+      localStorage.setItem("cart", JSON.stringify(cartItems));
+      displayCart();
+    }
+
+    function removeItem(index) {
+      const confirmRemove = confirm("Are you sure you want to remove this item?");
+      if (confirmRemove) {
+        cartItems.splice(index, 1);
+        localStorage.setItem("cart", JSON.stringify(cartItems));
+        displayCart();
+      }
+    }
+
+    function proceedToPayment() {
+      if (cartItems.length === 0) {
+        alert("Your cart is empty!");
+        return;
+      }
+      // Clear cart after proceeding to payment
+      localStorage.removeItem("cart");
+      window.location.href = "payment.html";
+    }
+
+    window.onload = () => {
+      cartItems = cartItems.map(item => ({ ...item, quantity: item.quantity || 1 }));
+      localStorage.setItem("cart", JSON.stringify(cartItems));
+      displayCart();
+    };
+  </script>
+</body>
+</html>

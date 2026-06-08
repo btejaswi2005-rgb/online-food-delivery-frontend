@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: url('loginbg.jpg') no-repeat center center/cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .login-container {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+            width: 350px;
+            position: absolute;
+            right: 10%;
+        }
+        .login-container h2 {
+            text-align: center;
+            color: #333;
+        }
+        .input-field {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .login-button {
+            width: 100%;
+            padding: 12px;
+            background: purple;
+            color: white;
+            border: none;
+            font-size: 18px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        .login-button:hover {
+            background: darkorange;
+        }
+        .back-arrow {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 24px;
+            cursor: pointer;
+            color: white;
+        }
+        @media (max-width: 480px) {
+            .login-container {
+                width: 90%;
+                right: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="back-arrow" onclick="history.back()">&#8592;</div>
+    <div class="login-container">
+        <h2>Login</h2>
+        <input type="text" class="input-field" placeholder="Enter Name" id="name">
+        <input type="text" class="input-field" placeholder="Enter Address" id="address">
+        <input type="text" class="input-field" placeholder="Enter Mobile Number" maxlength="10" id="mobile">
+        <button class="login-button" onclick="validateLogin()">Login</button>
+    </div>
+
+    <script>
+        function validateLogin() {
+            const mobile = document.getElementById('mobile').value.trim();
+            if (mobile.length === 10 && /^\d+$/.test(mobile)) {
+                window.location.href = 'welcome.html';
+            } else {
+                alert("Please enter a valid 10-digit mobile number.");
+            }
+        }
+    </script>
+</body>
+</html>

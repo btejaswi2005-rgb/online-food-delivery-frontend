@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Payment</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f5f5f5;
+      text-align: center;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 500px;
+      margin: 50px auto;
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    .payment-methods {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .method {
+      flex: 1 1 30%;
+      margin: 5px;
+      padding: 12px;
+      background: #f2f2f2;
+      cursor: pointer;
+      border: 2px solid transparent;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+      font-size: 14px;
+    }
+
+    .method:hover,
+    .method.selected {
+      border-color: #ff6600;
+      background-color: #fff0e6;
+    }
+
+    .payment-form {
+      display: none;
+      animation: fadeIn 0.5s ease-in-out;
+      margin-bottom: 20px;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+
+    input[type="text"] {
+      width: 90%;
+      padding: 10px;
+      margin: 5px 0;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+    }
+
+    .pay-btn {
+      background: #ff6600;
+      color: white;
+      padding: 12px;
+      width: 100%;
+      border: none;
+      font-size: 16px;
+      cursor: pointer;
+      border-radius: 6px;
+      transition: 0.3s ease;
+    }
+
+    .pay-btn:hover {
+      background: #cc5500;
+    }
+
+    .success-message {
+      display: none;
+      color: green;
+      font-size: 18px;
+      margin-top: 20px;
+      animation: fadeIn 0.5s ease-in-out;
+    }
+
+    #cod-message {
+      display: none;
+      color: green;
+      font-weight: bold;
+      margin: 10px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Complete Your Payment</h2>
+
+    <div class="payment-methods">
+      <div class="method" onclick="selectMethod('card', this)">💳 Credit/Debit Card</div>
+      <div class="method" onclick="selectMethod('upi', this)">📱 UPI</div>
+      <div class="method" onclick="selectMethod('cod', this)">💵 Cash on Delivery</div>
+    </div>
+
+    <div class="payment-form" id="card-form">
+      <h4>Enter Card Details</h4>
+      <input type="text" placeholder="Card Number" required><br>
+      <input type="text" placeholder="Name on Card" required><br>
+      <input type="text" placeholder="Expiry Date (MM/YY)" required><br>
+      <input type="text" placeholder="CVV" required>
+    </div>
+
+    <div class="payment-form" id="upi-form">
+      <h4>Enter UPI ID</h4>
+      <input type="text" placeholder="yourupi@bank" required>
+    </div>
+
+    <p id="cod-message">You have selected Cash on Delivery.</p>
+
+    <button class="pay-btn" onclick="processPayment()">Pay Now</button>
+    <p class="success-message" id="success">✅ Payment Successful! Your order is confirmed.</p>
+  </div>
+
+  <script>
+    let selectedPaymentMethod = "";
+
+    function selectMethod(method, element) {
+      document.querySelectorAll(".payment-form").forEach(form => form.style.display = "none");
+      document.querySelectorAll(".method").forEach(m => m.classList.remove("selected"));
+      element.classList.add("selected");
+
+      selectedPaymentMethod = method;
+      localStorage.setItem("paymentMethod", method);
+
+      document.getElementById("cod-message").style.display = method === "cod" ? "block" : "none";
+      if (method !== "cod") {
+        document.getElementById(`${method}-form`).style.display = "block";
+      }
+    }
+
+    function processPayment() {
+      if (!selectedPaymentMethod) {
+        alert("Please select a payment method");
+        return;
+      }
+
+      const btn = document.querySelector(".pay-btn");
+      btn.innerText = "Processing...";
+
+      setTimeout(() => {
+        document.getElementById("success").style.display = "block";
+        btn.innerText = "Pay Now";
+        localStorage.removeItem("cart"); // clear cart on successful payment
+        setTimeout(() => {
+          window.location.href = "thankyou.html"; // redirect to a thank you page (optional)
+        }, 3000);
+      }, 2000);
+    }
+  </script>
+</body>
+</html>
